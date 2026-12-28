@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const html = readFileSync("index.html", "utf8");
+const systems = readFileSync("systems.js", "utf8");
 const failures = [];
 const assert = (condition, message) => { if (!condition) failures.push(message); };
 
@@ -19,6 +20,11 @@ assert(/lineMetrics:true/.test(html) && /line-gradient/.test(html), "이주 경�
 assert(/origin:'멕시코',destination:'미국'/.test(html), "UN DESA 2024 국제이주 경로 데이터가 없습니다.");
 assert(/migrationToggle/.test(html) && /setLayoutProperty/.test(html), "이주 화살표 표시 전환 기능이 없습니다.");
 assert(/scenarioLab/.test(html) && /runIntegratedScenario/.test(html), "7개 영역 통합 시나리오 계산기가 없습니다.");
+assert(/systems\.js/.test(html) && /id="systemsLab"/.test(html), "기후·인구·경제 대시보드가 연결되지 않았습니다.");
+assert(/temperature_2m_max/.test(systems) && /precipitation_sum/.test(systems), "재난 분석용 일별 기후 변수가 없습니다.");
+assert(/1991-01-01/.test(systems) && /2020/.test(systems) && /p95/.test(systems), "기후 기준기간 또는 극한 강수 지표가 없습니다.");
+assert(/SP\.POP\.TOTL/.test(systems) && /NY\.GDP\.MKTP\.CD/.test(systems) && /SL\.UEM\.TOTL\.ZS/.test(systems), "World Bank 인구·GDP·실업 지표가 없습니다.");
+assert(/SM\.POP\.NETM/.test(systems) && /sysInternal/.test(systems) && /sysExternal/.test(systems), "국제 순이주 또는 국내·국제 이동 압력 지표가 없습니다.");
 assert(/SSP5-8\.5/.test(html) && /SSP3-7\.0/.test(html), "SSP 시나리오 선택 항목이 없습니다.");
 assert(/outHazard/.test(html) && /outMigration/.test(html) && /outGdp/.test(html), "기후위험·이주·경제 결과 지표가 없습니다.");
 assert(/outMargin/.test(html) && /outSupply/.test(html) && /outAdapt/.test(html), "기업·공급망·적응정책 결과 지표가 없습니다.");
