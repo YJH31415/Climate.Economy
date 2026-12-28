@@ -8,7 +8,7 @@ assert(/tiles\.openfreemap\.org/.test(html), "실제 지도 타일 주소 누락
 assert(/upwell\.pfeg\.noaa\.gov\/erddap\/wms\//.test(html), "NOAA ERDDAP WMS 주소 누락");
 assert(/noaa_psl_d9a4_93e4_c44f/.test(html), "NOAA GlobalTemp 데이터 ID 누락");
 assert(/noaa_psl_073c_dc5d_113f/.test(html), "NOAA 강수 편차 데이터 ID 누락");
-assert(/request:'GetMap'/.test(html) && /layers:dataset\+': '\+variable/.test(html), "WMS GetMap 레이어 설정 누락");
+assert(/request:'GetMap'/.test(html) && /layers:dataset\+':'\+variable/.test(html), "WMS GetMap 레이어 설정 누락");
 assert(/step="1"/.test(html), "월 단위 슬라이더 설정 누락");
 assert(!/open-meteo\.com|archive-api\.open-meteo\.com/.test(html), "기존 Open-Meteo 호출이 남아 있음");
 assert(!/24개 표본 좌표|표본 지점 평균 기온/.test(html), "기존 표본 지점 데모 문구가 남아 있음");
