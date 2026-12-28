@@ -3,6 +3,7 @@ import vm from "node:vm";
 
 const html = readFileSync("index.html", "utf8");
 const systems = readFileSync("systems.js", "utf8");
+const advanced = readFileSync("advanced.js", "utf8");
 const failures = [];
 const assert = (condition, message) => { if (!condition) failures.push(message); };
 
