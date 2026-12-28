@@ -52,6 +52,7 @@ async function load(){
   show("advTrade",state.stats.trade?number(state.stats.trade.value)+"% ("+state.stats.trade.year+")":"자료 없음");
   $("advHeatBase").textContent=number(state.climate.base.hot);$("advHeatBase").title=state.climate.heatMetric;
   $("advHeatFuture").textContent=number(state.climate.future.hot);$("advHeatFuture").title=state.climate.heatMetric;
+  show("advTempChange",(state.climate.deltaTemp>=0?"+":"")+number(state.climate.deltaTemp)+"°C");
   show("advRainChange",(state.climate.deltaRain>=0?"+":"")+number(state.climate.deltaRain)+"%");
   show("advStatus",place.name+" · "+model+" · 모델 "+state.climate.base.years+"/"+state.climate.future.years+"개 연도 집계 완료");
   calculateAll();
