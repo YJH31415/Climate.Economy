@@ -40,6 +40,23 @@
 <div class="panel"><div class="panel-head"><h2>시간 해상도와 보간 원칙</h2><span class="sub">데이터 출처 구분</span></div><div class="sub">ERA5 일별 자료를 월평균으로 집계합니다. 슬라이더는 1개월씩 이동합니다. 누락된 관측값을 임의로 보간해 실측처럼 표시하지 않습니다. 월별 자료가 없으면 해당 월을 결측으로 표시합니다.</div></div>
 <div class="panel"><div class="panel-head"><h2>국제 이주 주요 경로</h2><span class="tag">2024년 재고</span></div><div class="list" id="migrationList"><div class="list-row"><b>화살표 데이터</b><span>20개 국가 간 경로</span></div><div class="list-row"><b>기준 시점</b><span>2024년 중반 · 국가 대표도시 연결</span></div><div class="list-row"><b>해석</b><span>누적 거주 재고</span></div></div><div class="sub" style="margin-top:10px">이 수치는 2024년에 새로 이동한 사람 수가 아닙니다. 출신국 밖에 거주하는 국제이주민의 누적 규모이며, 기후변화로 인한 이동만을 뜻하지 않습니다.</div></div>
 </section>
+
+<section class="panel" id="scenarioLab" style="margin-top:14px">
+ <div class="panel-head"><div><h2>7개 영역 통합 시뮬레이터</h2><div class="sub">기후위험 → 인구 이동 → 지역경제 → 기업 운영 → 정책 대응</div></div><span class="tag">시나리오 실험실</span></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+  <label class="stat">① 기후 시나리오<select id="sspSelect" style="display:block;width:100%;margin-top:8px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px"><option value="1">SSP1-2.6 · 저배출</option><option value="2" selected>SSP2-4.5 · 중간</option><option value="3">SSP3-7.0 · 고배출</option><option value="5">SSP5-8.5 · 매우 높은 배출</option></select><small>CMIP6 정식 자료가 아닌 시나리오 유형별 가정 계수</small></label>
+  <label class="stat">② 분석 연도<select id="yearSelect" style="display:block;width:100%;margin-top:8px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px"><option>2030</option><option selected>2050</option><option>2080</option><option>2100</option></select><small>기준 연도 2020년 대비 변화</small></label>
+  <label class="stat">③ 적응 투자 수준 <b id="adaptValue">50%</b><input id="adaptSlider" type="range" min="0" max="100" value="50" style="display:block;width:100%;margin-top:8px"><small>방재·인프라·조기경보 투자 가정</small></label>
+  <label class="stat">④ 사회 회복력 <b id="resilienceValue">50%</b><input id="resilienceSlider" type="range" min="0" max="100" value="50" style="display:block;width:100%;margin-top:8px"><small>보건·복지·주거·대응 역량 가정</small></label>
+  <label class="stat">⑤ 경제 구조<select id="sectorSelect" style="display:block;width:100%;margin-top:8px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px"><option value="agri">농업 중심</option><option value="industry" selected>제조업 중심</option><option value="service">서비스업 중심</option></select><small>산업별 민감도 가정</small></label>
+  <label class="stat">⑥ 공급망 취약도 <b id="supplyValue">50%</b><input id="supplySlider" type="range" min="0" max="100" value="50" style="display:block;width:100%;margin-top:8px"><small>원자재·물류·에너지 의존도 가정</small></label>
+ </div>
+ <div class="actions" style="margin-top:13px"><button class="action primary" id="runScenario" type="button">⑦ 통합 시나리오 계산</button><button class="action" id="resetScenario" type="button">초기화</button></div>
+ <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px">
+  <div class="stat"><small>기후 위험 지수</small><b id="outHazard">—</b></div><div class="stat"><small>추가 이주 압력 지수</small><b id="outMigration">—</b></div><div class="stat"><small>지역경제 생산 지수</small><b id="outGdp">—</b></div><div class="stat"><small>기업 영업이익률 변화</small><b id="outMargin">—</b></div><div class="stat"><small>공급망 차질 지수</small><b id="outSupply">—</b></div><div class="stat"><small>적응 투자 효과</small><b id="outAdapt">—</b></div>
+ </div>
+ <div class="notice" style="margin-top:12px"><strong>모델의 한계:</strong> 이 계산기는 SSP별 온난화 강도와 산업·사회 민감도를 단순화한 교육용 가정 모델이다. 위험 지수와 이주 압력은 실제 피해 인원이나 실제 국내·국제 이주 예측치가 아니며, GDP·기업 이익도 실제 국가통계나 기업 재무제표가 아니다. ERA5 과거 관측·재분석 자료와 연결된 미래 전망값이 아니다. 정식 예측에는 CMIP6/ISIMIP, 인구·경제 통계, 지역별 노출도 및 검증된 함수가 필요하다.</div>
+</section>
 <div class="notice"><strong>해석상 주의:</strong> 지도에는 실제 지리 타일과 ERA5 재분석 자료를 사용하지만, 24개 좌표는 세계 전역을 대표하는 정밀 격자망이 아닙니다. 표본 지점의 단순 평균은 전 지구 평균기온이 아닙니다. ERA5는 관측 자체가 아니라 관측과 수치예보 모델을 결합한 재분석 자료입니다. 현재 단계에서는 기온만 제공하며, 기후 위험도·이주량·GDP 영향·미래 예측을 계산했다고 주장하지 않습니다.</div>
 <footer class="footer"><span>CLIMATE × ECONOMY · 한국어 인터페이스</span><span>GitHub Pages 정적 프론트엔드 · 데이터 API 직접 조회</span></footer>
 </div><div class="toast" id="toast" role="status"></div>
@@ -129,7 +146,12 @@ let z=A*Math.sin(lat1)+B*Math.sin(lat2);
 const lat=Math.atan2(z,Math.sqrt(x*x+y*y))/rad;
 let lon=Math.atan2(y,x)/rad;
 if(i===0)lon=from[0];if(i===steps)lon=to[0];
-coords.push([lon,lat]);
+// 같은 출발·도착 조합 및 근접 경로가 겹치지 않도록 경로별 오프셋을 부여한다.
+const lane=((index%7)-3)*0.42;
+const bearing=Math.atan2(Math.sin(dLon)*Math.cos(lat2),Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dLon));
+const shiftedLat=lat+lane*Math.cos(bearing)*0.72;
+const shiftedLon=lon-lane*Math.sin(bearing)/Math.max(0.25,Math.cos(lat*rad))*0.72;
+coords.push([shiftedLon,shiftedLat]);
 }
 return coords;
 }
@@ -149,6 +171,31 @@ map.on('mouseenter','migration-corridor-lines',()=>map.getCanvas().style.cursor=
 map.on('click','migration-corridor-lines',e=>{const p=e.features&&e.features[0]&&e.features[0].properties;if(!p)return;const n=(Number(p.migrants)/1000000).toFixed(2);new maplibregl.Popup({closeButton:true}).setLngLat(e.lngLat).setHTML('<strong>'+p.origin+' → '+p.destination+'</strong><br>2024년 국제이주민 재고 약 '+n+'백만 명<br><small>월별 신규 이동량이 아닌 누적 거주 인구</small>').addTo(map);});
 map.on('mouseenter','migration-corridor-lines',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','migration-corridor-lines',()=>map.getCanvas().style.cursor='');
 map.on('click','era5-points-circle',e=>{if(!e.features||!e.features.length)return;selectedPoint=Number(e.features[0].properties.index);updatePointPanel();});map.on('mouseenter','era5-points-circle',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','era5-points-circle',()=>map.getCanvas().style.cursor='');if(features.length)setSourceData(features);});map.on('error',e=>{if(e&&e.error)console.warn('지도 타일 오류:',e.error.message);});}
+
+function runIntegratedScenario(){
+ const ssp=Number($('sspSelect').value),year=Number($('yearSelect').value),adapt=Number($('adaptSlider').value)/100,resilience=Number($('resilienceSlider').value)/100,supply=Number($('supplySlider').value)/100,sector=$('sectorSelect').value;
+ const horizon=(year-2020)/30,forcing={1:0.75,2:1.0,3:1.35,5:1.65}[ssp],warming=forcing*horizon;
+ const sectorSensitivity={agri:1.35,industry:1.0,service:0.72}[sector];
+ const hazard=Math.max(0,Math.min(100,22+warming*22*sectorSensitivity*(1-adapt*.48)));
+ const migration=Math.max(0,Math.min(100,12+warming*17*(1-resilience*.55)*(1-adapt*.25)));
+ const supplyRisk=Math.max(0,Math.min(100,10+warming*13*sectorSensitivity*supply*(1-adapt*.35)));
+ const gdpLoss=(warming*2.2*sectorSensitivity*(1-adapt*.52)*(1-resilience*.25))+(supplyRisk*.035);
+ const gdp=Math.max(60,100-gdpLoss);
+ const marginChange=-(warming*1.4*sectorSensitivity*(1-adapt*.42)+supplyRisk*.045);
+ const avoided=warming*22*sectorSensitivity*adapt*.48;
+ $('outHazard').textContent=hazard.toFixed(1)+'/100';
+ $('outMigration').textContent=migration.toFixed(1)+'/100';
+ $('outGdp').textContent=gdp.toFixed(1)+' (기준=100)';
+ $('outMargin').textContent=(marginChange>0?'+':'')+marginChange.toFixed(1)+'%p';
+ $('outSupply').textContent=supplyRisk.toFixed(1)+'/100';
+ $('outAdapt').textContent='위험 '+avoided.toFixed(1)+'p 완화';
+ $('adaptValue').textContent=Math.round(adapt*100)+'%';$('resilienceValue').textContent=Math.round(resilience*100)+'%';$('supplyValue').textContent=Math.round(supply*100)+'%';
+}
+['sspSelect','yearSelect','sectorSelect','adaptSlider','resilienceSlider','supplySlider'].forEach(id=>$(id).addEventListener('input',runIntegratedScenario));
+$('runScenario').addEventListener('click',()=>{runIntegratedScenario();notify('선택한 가정으로 통합 시나리오를 계산했습니다.');});
+$('resetScenario').addEventListener('click',()=>{$('sspSelect').value='2';$('yearSelect').value='2050';$('sectorSelect').value='industry';$('adaptSlider').value=50;$('resilienceSlider').value=50;$('supplySlider').value=50;runIntegratedScenario();});
+runIntegratedScenario();
+
 $('migrationToggle').addEventListener('click',()=>{if(!map||!map.getLayer('migration-corridor-lines'))return;const visible=map.getLayoutProperty('migration-corridor-lines','visibility')!=='none';const next=visible?'none':'visible';['migration-corridor-lines','migration-corridor-arrows','migration-origin-dots','migration-destination-dots'].forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',next);});$('migrationToggle').textContent=visible?'↗ 이주 화살표 꺼짐':'↗ 이주 화살표 켜짐';$('migrationToggle').setAttribute('aria-pressed',String(!visible));});
 $('migrationList').innerHTML=migrationCorridors.slice(0,5).map((f,i)=>'<div class="list-row"><b>'+(i+1)+'. '+f.origin+' → '+f.destination+'</b><span>'+(f.migrants/1000000).toFixed(2)+'백만 명</span></div>').join('')+'<div class="list-row"><b>표시 경로</b><span>'+migrationCorridors.length+'개</span></div>';
 $('monthSlider').min=minIndex;$('monthSlider').max=maxIndex;$('monthSlider').value=selectedIndex;$('endLabel').textContent=fmtDate(maxIndex);
