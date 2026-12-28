@@ -147,7 +147,7 @@ const lat=Math.atan2(z,Math.sqrt(x*x+y*y))/rad;
 let lon=Math.atan2(y,x)/rad;
 if(i===0)lon=from[0];if(i===steps)lon=to[0];
 // 같은 출발·도착 조합 및 근접 경로가 겹치지 않도록 경로별 오프셋을 부여한다.
-const lane=((index%7)-3)*0.42;
+const lane=((index%7)-3)*0.42*Math.sin(Math.PI*t);
 const bearing=Math.atan2(Math.sin(dLon)*Math.cos(lat2),Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dLon));
 const shiftedLat=lat+lane*Math.cos(bearing)*0.72;
 const shiftedLon=lon-lane*Math.sin(bearing)/Math.max(0.25,Math.cos(lat*rad))*0.72;
