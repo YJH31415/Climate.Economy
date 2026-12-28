@@ -22,7 +22,7 @@ assert(/scenarioLab/.test(html) && /runIntegratedScenario/.test(html), "7개 영
 assert(/SSP5-8\.5/.test(html) && /SSP3-7\.0/.test(html), "SSP 시나리오 선택 항목이 없습니다.");
 assert(/outHazard/.test(html) && /outMigration/.test(html) && /outGdp/.test(html), "기후위험·이주·경제 결과 지표가 없습니다.");
 assert(/outMargin/.test(html) && /outSupply/.test(html) && /outAdapt/.test(html), "기업·공급망·적응정책 결과 지표가 없습니다.");
-assert(/lane\*Math\.sin\(Math\.PI\*t\)/.test(html), "이주 경로의 교차·겹침 완화 오프셋이 없습니다.");
+assert(/const lane=\(\(index%7\)-3\)\*0\.42\*Math\.sin\(Math\.PI\*t\)/.test(html), "이주 경로의 교차·겹침 완화 오프셋이 없습니다.");
 assert(/실제 피해 인원이나 실제 국내·국제 이주 예측치가 아니며/.test(html), "시나리오 모델의 가정값 한계 안내가 없습니다.");
 assert(/Retry-After/.test(html) && /AbortController/.test(html) && /attempt<4/.test(html), "기후 API 재시도·시간 제한 처리가 없습니다.");
 assert(/누적 거주 인구/.test(html) && /월별 신규 이동량이 아닌/.test(html), "이주 재고와 기간별 이동량의 구분 안내가 없습니다.");
