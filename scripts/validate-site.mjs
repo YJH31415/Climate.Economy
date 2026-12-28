@@ -13,6 +13,9 @@ assert(/1991-01-01/.test(html) && /2020-12-31/.test(html), "기준 평년기간 
 assert(/step="1"/.test(html), "시간 슬라이더가 월 단위로 설정되지 않았습니다.");
 assert(/migration-corridors/.test(html), "국제 이주 경로 GeoJSON 소스가 없습니다.");
 assert(/migration-corridor-lines/.test(html) && /migration-corridor-arrows/.test(html), "이주 화살표 선 또는 방향 심볼 레이어가 없습니다.");
+assert(/buildCurvedRoute/.test(html) && /Math\.sin\(\(1-t\)\*angular\)/.test(html), "이주 경로의 곡선 대권 보간 계산이 없습니다.");
+assert(/migration-origin-dots/.test(html) && /migration-destination-dots/.test(html), "이주 출발·도착 지점 표시 레이어가 없습니다.");
+assert(/lineMetrics:true/.test(html) && /line-gradient/.test(html), "이주 경로의 선형 색상 그라데이션 설정이 없습니다.");
 assert(/origin:'멕시코',destination:'미국'/.test(html), "UN DESA 2024 국제이주 경로 데이터가 없습니다.");
 assert(/migrationToggle/.test(html) && /setLayoutProperty/.test(html), "이주 화살표 표시 전환 기능이 없습니다.");
 assert(/Retry-After/.test(html) && /AbortController/.test(html) && /attempt<4/.test(html), "기후 API 재시도·시간 제한 처리가 없습니다.");
