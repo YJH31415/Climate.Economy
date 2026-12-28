@@ -20,8 +20,10 @@ jobs:
     steps:
       - name: 저장소 체크아웃
         uses: actions/checkout@v4
-      - name: GitHub Pages 설정
+      - name: GitHub Pages 설정 및 활성화
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: 정적 사이트 업로드
         uses: actions/upload-pages-artifact@v3
         with:
