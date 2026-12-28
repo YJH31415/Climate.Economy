@@ -2,51 +2,51 @@
 
 기후위기, 인구 이동, 지역 경제, 기업 경영의 상호작용을 분석하는 한국어 웹 프로젝트입니다.
 
-## 현재 구현 범위 — 1단계 데이터 기반
+## 현재 구현 범위 — 전 지구 기후 격자 기반
 
 - MapLibre GL JS와 OpenFreeMap 타일을 이용한 실제 세계 지도
-- Open-Meteo Historical Weather API를 통해 ERA5 재분석 일평균 2m 기온 조회
-- 전 세계 24개 표본 좌표의 선택 월 평균기온 표시
-- ERA5 1991~2020년 자료로 계산한 월별 평년값 대비 기온 편차
-- 1940년 1월부터 최근 자료 제공 가능 월까지 월 단위 시간 슬라이더
-- 월별 데이터 캐시 및 결측값 표시
-- 지도 지점 클릭 시 기온·평년값·편차 표시
-- 한국어 인터페이스와 모바일 반응형 레이아웃
+- NOAA GlobalTemp v6 월별 전 지구 지표면 온도 편차 격자 WMS 표시 (5° × 5°)
+- NOAA/PSL Precipitation Reconstruction 월별 강수율 편차 격자 WMS 표시 (2.5° × 2.5°)
+- 기온·강수 레이어 전환
+- 1948년 1월부터 2026년 9월까지 월별 시간 슬라이더
+- 재생·일시정지 및 이전/다음 월 탐색
+- NOAA THREDDS WMS에서 월별 래스터 이미지 직접 요청
+- 브라우저에서 대량 ERA5 자료를 내려받는 기존 Open-Meteo 호출 경로 제거
 
-## 데이터 출처 및 해석
+## 데이터 출처와 해석
 
-- 기후 데이터: [ERA5 재분석](https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5) — Open-Meteo Archive API를 통해 조회
-- 데이터 API: [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api)
-- 지도 렌더링: [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/)
-- 지도 타일 스타일: [OpenFreeMap](https://openfreemap.org/)
+- NOAA Global Surface Temperature / NOAA GlobalTemp v6: https://www.psl.noaa.gov/data/gridded/data.noaaglobaltemp.html
+- NOAA/PSL Precipitation Reconstruction: https://www.psl.noaa.gov/data/gridded/data.prec.html
+- NOAA THREDDS WMS: https://psl.noaa.gov/thredds/wms/
+- 지도 렌더링: https://maplibre.org/maplibre-gl-js/docs/
+- 지도 타일: https://openfreemap.org/
 
-지도에는 실제 지리 타일이 표시되지만 기후 값은 세계 24개 표본 좌표에서 조회한 값입니다. 이는 전 지구를 균일하게 대표하는 격자 자료가 아니며, 표본 평균은 면적 가중 전 지구 평균기온이 아닙니다. ERA5는 관측소 실측값 그 자체가 아니라 관측과 수치예보 모델을 결합한 재분석 자료입니다.
+기온 레이어는 육상 지표 기온과 해수면 온도를 결합한 월별 지표면 온도 편차입니다. 절대 기온이 아닙니다. 격자 해상도는 5° × 5°입니다.
 
-기준 평년값은 동일한 ERA5 자료의 1991~2020년 일별 기온을 월별로 평균해 계산합니다. 선택 월의 일별 값을 월평균으로 집계합니다. 누락된 자료를 관측값인 것처럼 보간하지 않습니다. API가 제공하지 않는 월은 오류 또는 결측으로 처리합니다.
+강수 레이어는 월별 평균 강수율의 편차(mm/day)이며 2.5° × 2.5° 격자입니다. 강수 편차는 가뭄 또는 홍수의 단서로 활용할 수 있지만 SPI/SPEI나 홍수 피해 확률과 동일하지 않습니다.
 
-## 아직 구현하지 않은 기능
+현재 공통 표시 기간은 1948년 1월부터 2026년 9월까지로 제한했습니다. 데이터 제공처가 갱신되면 최신 월을 확인한 뒤 범위를 업데이트해야 합니다. 색상은 격자 자료를 전 지구 지도에 투영한 것으로, 지역별 미세기후나 국지 재해 위험을 직접 나타내지 않습니다.
 
-- 홍수·가뭄·산불·산사태·해수면 상승 모델
-- 인구 격자와 국내·국제 이주 모델 및 이동 화살표
-- 지역 GDP·고용·소비·농업·주택 경제 모델
-- 기업 생산비·공급망·입지·경영 의사결정 모델
-- CMIP6 미래 전망 및 SSP 시나리오 계산
-- 정책 실험과 모델 불확실성 검증
+## 429 오류 대응
 
-이 기능들은 현재 가상 수치로 표시하지 않습니다. 실제 데이터와 검증된 계산 모델을 연결한 뒤 구현합니다.
+이전 구현은 Open-Meteo Archive API에 24개 위치의 30년치 일별 기온을 한 번에 요청했습니다. Open-Meteo는 위치·기간·변수 수에 따라 요청 비용을 계산하고 무료 API의 동시 요청도 제한하므로, 해당 구조는 429 응답을 일으킬 수 있었습니다.
 
-## 실행 및 배포
+현재 브라우저에서 Open-Meteo를 호출하지 않습니다. 대신 NOAA THREDDS WMS에서 선택 월의 전 지구 격자 이미지를 요청합니다. 따라서 기존 Open-Meteo 요청 경로로 인한 429는 제거했습니다. 단, NOAA WMS 또는 지도 타일 서비스의 장애·요청 제한까지 보장하는 것은 아닙니다.
 
-현재 프론트엔드는 정적 HTML/CSS/JavaScript이므로 index.html을 웹 서버에서 제공하면 됩니다. GitHub Pages는 정적 프론트엔드 호스팅에 사용합니다. 대규모 과학 계산과 데이터베이스가 필요한 후속 단계에서는 별도 API/백엔드와 데이터 스토리지를 추가해야 합니다.
+## 재해 모델 상태
 
-GitHub Pages 배포:
-1. 저장소의 Settings → Pages로 이동합니다.
-2. Build and deployment → Source를 GitHub Actions로 설정합니다.
-3. main 브랜치에 push하면 .github/workflows/pages.yml이 자동 배포합니다.
-4. Actions의 배포 작업이 성공한 뒤 사이트를 확인합니다.
+- 강수 편차 시각화: 구현
+- SPI/SPEI 가뭄지수: 미구현
+- 유역·지형·토양수분 기반 홍수모형: 미구현
+- 토양수분·증발산·유출량 자료 연결: 후속 단계
+- 인구 이동·경제·기업 모델: 미구현
+
+월별 강수 편차만으로 가뭄이나 홍수 위험도를 확정하지 않습니다. SPI는 누적 강수량의 확률분포 표준화가 필요하며, SPEI는 증발산을 포함해야 합니다. 홍수모형은 강수뿐 아니라 지형고도, 토양 포화도, 유역 경계, 하천 유량 및 배수 조건을 고려해야 합니다.
+
+## 배포
+
+정적 사이트는 GitHub Pages에서 제공합니다. `main` 브랜치에 push하면 `.github/workflows/pages.yml`이 정적 검증 후 배포합니다.
 
 예상 주소: https://yjh31415.github.io/Climate.Economy/
 
-## 기술적 주의
-
-외부 지도 타일, MapLibre CDN, Open-Meteo API에 접속할 수 있어야 지도와 데이터가 표시됩니다. 외부 서비스 장애·요청 제한·네트워크 차단 시 데이터 로딩이 실패할 수 있습니다. API 자료의 이용 조건과 출처 표기를 준수해야 합니다.
+대규모 수문·기후 계산과 원자료 처리는 추후 별도 백엔드/데이터 스토리지에서 수행해야 합니다.
