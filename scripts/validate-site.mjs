@@ -1,0 +1,36 @@
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const html = readFileSync("index.html", "utf8");
+const failures = [];
+const assert = (condition, message) => { if (!condition) failures.push(message); };
+
+assert(/<html lang="ko">/.test(html), "문서 언어가 한국어(ko)가 아닙니다.");
+assert(/tiles\.openfreemap\.org/.test(html), "실제 지도 타일 스타일 주소가 없습니다.");
+assert(/archive-api\.open-meteo\.com/.test(html), "ERA5 데이터 API 주소가 없습니다.");
+assert(/temperature_2m_mean/.test(html), "일평균 기온 변수가 없습니다.");
+assert(/1991-01-01/.test(html) && /2020-12-31/.test(html), "기준 평년기간 설정이 없습니다.");
+assert(/step="1"/.test(html), "시간 슬라이더가 월 단위로 설정되지 않았습니다.");
+assert(!/개략 지도|기후 요인 기여분 예시|<svg viewBox/.test(html), "이전 데모 지도 또는 예시 수치가 남아 있습니다.");
+
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+const duplicateIds = ids.filter((id, i) => ids.indexOf(id) !== i);
+assert(duplicateIds.length === 0, "중복 DOM id: " + [...new Set(duplicateIds)].join(", "));
+
+const references = [...html.matchAll(/\$\('([^']+)'\)/g)].map(m => m[1]);
+const missing = [...new Set(references.filter(id => !ids.includes(id)))];
+assert(missing.length === 0, "존재하지 않는 DOM id 참조: " + missing.join(", "));
+
+const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+assert(inlineScripts.length === 1, "인라인 애플리케이션 스크립트 수가 예상과 다릅니다.");
+for (const [i, source] of inlineScripts.entries()) {
+  try { new vm.Script(source, { filename: "index.inline-" + i + ".js" }); }
+  catch (error) { failures.push("JavaScript 문법 오류: " + error.message); }
+}
+
+if (failures.length) {
+  console.error("사이트 정적 검증 실패:");
+  for (const failure of failures) console.error("- " + failure);
+  process.exit(1);
+}
+console.log("사이트 정적 검증 통과: HTML 기본 구조, DOM 참조, JavaScript 문법, 실데이터 연결 설정");
