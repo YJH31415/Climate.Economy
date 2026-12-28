@@ -5,7 +5,7 @@
 ## 현재 구현 범위 — 전 지구 기후 격자 기반
 
 - MapLibre GL JS와 OpenFreeMap 타일을 이용한 실제 세계 지도
-- NOAA GlobalTemp v6 월별 전 지구 지표면 온도 편차 격자 WMS 표시 (5° × 5°)
+- NOAA GlobalTemp 월별 전 지구 지표면 온도 편차 격자 WMS 표시 (5° × 5°)
 - NOAA/PSL Precipitation Reconstruction 월별 강수율 편차 격자 WMS 표시 (2.5° × 2.5°)
 - 기온·강수 레이어 전환
 - 1948년 1월부터 2026년 8월까지 월별 시간 슬라이더
@@ -17,7 +17,7 @@
 
 - NOAA Global Surface Temperature / NOAA GlobalTemp v6: https://www.psl.noaa.gov/data/gridded/data.noaaglobaltemp.html
 - NOAA/PSL Precipitation Reconstruction: https://www.psl.noaa.gov/data/gridded/data.prec.html
-- NOAA THREDDS WMS: https://upwell.pfeg.noaa.gov/erddap/wms/
+- NOAA ERDDAP WMS: https://upwell.pfeg.noaa.gov/erddap/wms/
 - 지도 렌더링: https://maplibre.org/maplibre-gl-js/docs/
 - 지도 타일: https://openfreemap.org/
 
