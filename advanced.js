@@ -66,7 +66,7 @@ function calculateAll(){
  const sensitivity=val("cropSensitivity")/100,depend=val("foodImportDependence")/100;
  const observedImport=state.stats.foodImport?.value;
  const importFactor=observedImport===undefined?depend:Math.max(depend,Math.min(1,observedImport/100));
- state.foodRisk=Math.min(100,climateStress*sensitivity+importFactor*35+Math.max(0,100-(state.stats.yield?.value||100))*0.02);
+ state.foodRisk=Math.min(100,climateStress*sensitivity+importFactor*35);
  show("foodRiskResult",number(state.foodRisk)+"/100");
  const revenue=Math.max(1,val("companyRevenue")),energy=val("energyShare")/100,downtime=val("downtimeShare")/100;
  const shock=Math.min(.8,downtime+climateStress/100*.12);
