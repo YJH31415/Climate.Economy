@@ -25,7 +25,7 @@ async function climate(place,model){
  for(let i=0;i<d.time.length;i++){
   const year=Number(d.time[i].slice(0,4));if(!groups.has(year))groups.set(year,{t:[],hot:0,rain:0,days:0});
   const g=groups.get(year),t=d.temperature_2m_mean?.[i],mx=d.temperature_2m_max?.[i],p=d.precipitation_sum?.[i];
-  if(Number.isFinite(t))g.t.push(t);if(Number.isFinite(mx)&&mx>=30)g.hot++;
+  if(Number.isFinite(t))g.t.push(t);if(Number.isFinite(mx)?mx>=30:(Number.isFinite(t)&&t>=30))g.hot++;
   if(Number.isFinite(p)){g.rain+=p;g.days++;}
  }
  const period=(a,b)=>{const list=[...groups.entries()].filter(([y])=>y>=a&&y<=b).map(([y,g])=>g);
@@ -34,7 +34,7 @@ async function climate(place,model){
  };
  const base=period(1995,2014),future=period(2031,2050);
  if(!base.years||!future.years||base.temp===null||future.temp===null)throw new Error("기준/미래기간의 모델 자료가 충분하지 않습니다.");
- return {base,future,deltaTemp:future.temp-base.temp,deltaRain:(future.rain/base.rain-1)*100,model};
+ return {base,future,deltaTemp:future.temp-base.temp,deltaRain:(future.rain/base.rain-1)*100,model,heatMetric:"일 최고기온 30°C 초과일(모델 미제공 시 일평균기온 30°C 초과일 대체)"};
 }
 async function load(){
  const code=$("advCountry").value,place=places[code],model=$("advModel").value;
@@ -50,8 +50,8 @@ async function load(){
   show("advFoodIndex",state.stats.foodIndex?number(state.stats.foodIndex.value)+" ("+state.stats.foodIndex.year+")":"자료 없음");
   show("advFoodImport",state.stats.foodImport?number(state.stats.foodImport.value)+"% ("+state.stats.foodImport.year+")":"자료 없음");
   show("advTrade",state.stats.trade?number(state.stats.trade.value)+"% ("+state.stats.trade.year+")":"자료 없음");
-  show("advHeatBase",number(state.climate.base.hot));
-  show("advHeatFuture",number(state.climate.future.hot));
+  $("advHeatBase").textContent=number(state.climate.base.hot);$("advHeatBase").title=state.climate.heatMetric;
+  $("advHeatFuture").textContent=number(state.climate.future.hot);$("advHeatFuture").title=state.climate.heatMetric;
   show("advRainChange",(state.climate.deltaRain>=0?"+":"")+number(state.climate.deltaRain)+"%");
   show("advStatus",place.name+" · "+model+" · 모델 "+state.climate.base.years+"/"+state.climate.future.years+"개 연도 집계 완료");
   calculateAll();
@@ -93,8 +93,8 @@ function runPolicy(){
  const supplyAfter=Math.max(0,state.supplyRisk*(1-Math.min(.65,adapt*1.2+relief*.25)));
  show("policyProfitBefore",number(before));show("policyProfitAfter",number(after));
  show("policyFoodRisk",number(foodAfter)+"/100");show("policySupplyRisk",number(supplyAfter)+"/100");
- show("policyCost",number(carbonCost+adaptCost+subsidyCost+reliefCost));
- state.policyCost=carbonCost+adaptCost+subsidyCost+reliefCost;
+ show("policyCost",number(adaptCost+subsidyCost+reliefCost));
+ state.policyCost=adaptCost+subsidyCost+reliefCost;
 }
 function updateLabels(){
  [["cropSensitivity","cropSensitivityValue","%"],["foodImportDependence","foodImportValue","%"],["energyShare","energyShareValue","%"],["downtimeShare","downtimeValue","%"],["supplierConcentration","supplierValue","%"],["substitutionCapacity","substitutionValue","%"],["carbonTax","carbonTaxValue",""],["adaptInvest","adaptInvestValue","%"],["farmSupport","farmSupportValue","%"],["reliefSupport","reliefValue","%"]].forEach(([id,out,suffix])=>show(out,val(id)+suffix));
