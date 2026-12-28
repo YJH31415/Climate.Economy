@@ -256,7 +256,7 @@ function splitAntimeridian(coords){
  if(current.length>1)parts.push(current);
  return parts;
 }
-const flowFeatures=migrationCorridors.map((f,i)=>{const parts=buildCurvedRoute(f.from,f.to,i);return {type:'Feature',geometry:parts.length>1?{type:'MultiLineString',coordinates:parts}:{type:'LineString',coordinates:parts[0]},properties:{...f,index:i}};});
+const flowFeatures=migrationCorridors.flatMap((f,i)=>buildCurvedRoute(f.from,f.to,i).map((coords,partIndex)=>({type:'Feature',geometry:{type:'LineString',coordinates:coords},properties:{...f,index:i,partIndex}})));
 const nodeFeatures=migrationCorridors.flatMap((f,i)=>[
 {type:'Feature',geometry:{type:'Point',coordinates:f.from},properties:{country:f.origin,role:'출발',index:i}},
 {type:'Feature',geometry:{type:'Point',coordinates:f.to},properties:{country:f.destination,role:'도착',index:i}}
