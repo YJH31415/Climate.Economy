@@ -41,6 +41,33 @@
 <div class="panel"><div class="panel-head"><h2>국제 이주 주요 경로</h2><span class="tag">2024년 재고</span></div><div class="list" id="migrationList"><div class="list-row"><b>화살표 데이터</b><span>20개 국가 간 경로</span></div><div class="list-row"><b>기준 시점</b><span>2024년 중반 · 국가 대표도시 연결</span></div><div class="list-row"><b>해석</b><span>누적 거주 재고</span></div></div><div class="sub" style="margin-top:10px">이 수치는 2024년에 새로 이동한 사람 수가 아닙니다. 출신국 밖에 거주하는 국제이주민의 누적 규모이며, 기후변화로 인한 이동만을 뜻하지 않습니다.</div></div>
 </section>
 
+<section class="panel" id="systemsLab" style="margin-top:14px">
+ <div class="panel-head"><div><h2>실제 기후·재난·인구·경제 데이터</h2><div class="sub">Open-Meteo 기후 재분석 + World Bank 국가 통계</div></div><span class="tag">실데이터 조회</span></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+  <label class="stat" style="min-width:180px">분석 국가<select id="sysCountry" style="display:block;width:100%;margin-top:6px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px">
+   <option value="KOR">대한민국</option><option value="USA">미국</option><option value="CHN">중국</option><option value="IND">인도</option><option value="JPN">일본</option><option value="DEU">독일</option><option value="BRA">브라질</option><option value="AUS">호주</option><option value="ZAF">남아프리카공화국</option><option value="NGA">나이지리아</option>
+  </select></label>
+  <label class="stat" style="min-width:140px">기후 분석 연도<select id="sysYear" style="display:block;width:100%;margin-top:6px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px">
+   <option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option selected>2024</option>
+  </select></label>
+  <button class="action primary" id="loadSystems" type="button">데이터 불러오기</button><span class="sub" id="systemsStatus" role="status">국가와 연도를 선택하고 조회하세요.</span>
+ </div>
+ <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin-top:14px">
+  <div class="stat"><small>폭염일수 (일 최고기온 ≥ 35°C)</small><b id="sysHeat">—</b></div>
+  <div class="stat"><small>연 강수량</small><b id="sysRain">—</b></div>
+  <div class="stat"><small>강수량 편차 (1991~2020 평균 대비)</small><b id="sysRainAnom">—</b></div>
+  <div class="stat"><small>최장 연속 건조일 (강수량 &lt; 1mm)</small><b id="sysDry">—</b></div>
+  <div class="stat"><small>극한 강수일 (기준기간 95백분위 초과)</small><b id="sysFlood">—</b></div>
+  <div class="stat"><small>인구</small><b id="sysPop">—</b></div>
+  <div class="stat"><small>GDP (현재 US$)</small><b id="sysGdp">—</b></div>
+  <div class="stat"><small>GDP 성장률</small><b id="sysGrowth">—</b></div>
+  <div class="stat"><small>실업률</small><b id="sysUnemp">—</b></div>
+  <div class="stat"><small>국제 순이주 (5년 추정)</small><b id="sysNetMig">—</b></div>
+  <div class="stat"><small>국내 이동 압력 지수</small><b id="sysInternal">—</b></div>
+  <div class="stat"><small>국제 이동 압력 지수</small><b id="sysExternal">—</b></div>
+ </div>
+ <div class="notice"><strong>자료 해석:</strong> 기후 값은 선택한 국가의 대표 도시 한 지점 자료이며 국가 전체 평균이 아닙니다. 폭염은 고정 35°C 기준, 가뭄은 연속 무강수일, 홍수 위험은 기준기간 일강수량 95백분위 초과일을 사용한 간이 지표입니다. 홍수 발생·침수 면적·피해액을 직접 관측한 값은 아닙니다. World Bank의 국제 순이주는 5년 단위 추정치이며, 국내 이주 압력은 기후 위험 지표를 조합한 교육용 지수이지 실제 이동 인원이나 관측된 국내 이동량이 아닙니다. 경제 통계는 지표별 최신 공표 연도가 서로 다를 수 있습니다.</div>
+</section>
 <section class="panel" id="scenarioLab" style="margin-top:14px">
  <div class="panel-head"><div><h2>7개 영역 통합 시뮬레이터</h2><div class="sub">기후위험 → 인구 이동 → 지역경제 → 기업 운영 → 정책 대응</div></div><span class="tag">시나리오 실험실</span></div>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
@@ -207,4 +234,5 @@ async function start(){try{initMap();baseline=await loadBaseline();await loadMon
 start();
 })();
 </script>
+<script type="module" src="./systems.js"></script>
 </body></html>
