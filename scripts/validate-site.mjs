@@ -7,11 +7,13 @@ const assert = (condition, message) => { if (!condition) failures.push(message);
 
 assert(/<html lang="ko">/.test(html), "문서 언어가 한국어(ko)가 아닙니다.");
 assert(/tiles\.openfreemap\.org/.test(html), "실제 지도 타일 스타일 주소가 없습니다.");
-assert(/archive-api\.open-meteo\.com/.test(html), "ERA5 데이터 API 주소가 없습니다.");
-assert(/temperature_2m_mean/.test(html), "일평균 기온 변수가 없습니다.");
-assert(/1991-01-01/.test(html) && /2020-12-31/.test(html), "기준 평년기간 설정이 없습니다.");
+assert(/psl\.noaa\.gov\/thredds\/wms/.test(html), "NOAA THREDDS WMS 주소가 없습니다.");
+assert(/noaaglobaltemp\/v6\/air\.mon\.anom\.v6\.nc/.test(html), "NOAA 전 지구 기온 격자 자료가 없습니다.");
+assert(/Datasets\/prec\/precip\.mon\.anom\.nc/.test(html), "NOAA 전 지구 강수 편차 자료가 없습니다.");
+assert(/LAYERS:variable/.test(html) && /REQUEST:'GetMap'/.test(html), "WMS 지도 이미지 요청 구성이 없습니다.");
 assert(/step="1"/.test(html), "시간 슬라이더가 월 단위로 설정되지 않았습니다.");
-assert(!/개략 지도|기후 요인 기여분 예시|<svg viewBox/.test(html), "이전 데모 지도 또는 예시 수치가 남아 있습니다.");
+assert(!/open-meteo\.com|archive-api\.open-meteo\.com/.test(html), "이전 Open-Meteo 요청 경로가 남아 있습니다.");
+assert(!/24개 표본 좌표|표본 지점 평균 기온/.test(html), "이전 표본 지점 데모 UI가 남아 있습니다.");
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 const duplicateIds = ids.filter((id, i) => ids.indexOf(id) !== i);
@@ -33,4 +35,4 @@ if (failures.length) {
   for (const failure of failures) console.error("- " + failure);
   process.exit(1);
 }
-console.log("사이트 정적 검증 통과: HTML 기본 구조, DOM 참조, JavaScript 문법, 실데이터 연결 설정");
+console.log("사이트 정적 검증 통과: HTML, DOM 참조, JavaScript, NOAA WMS 격자 연결");
