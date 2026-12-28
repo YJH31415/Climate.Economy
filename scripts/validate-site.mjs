@@ -33,7 +33,7 @@ assert(/AG\.YLD\.CREL\.KG/.test(advanced) && /AG\.PRD\.FOOD\.XD/.test(advanced),
 assert(/companyRevenue/.test(advanced) && /companyProfit/.test(advanced), "기업 경영 시뮬레이션이 없습니다.");
 assert(/supplierConcentration/.test(advanced) && /supplyRisk/.test(advanced), "국제 공급망 위험 시뮬레이션이 없습니다.");
 assert(/carbonTax/.test(advanced) && /farmSupport/.test(advanced) && /reliefSupport/.test(advanced), "정책 조절 변수가 없습니다.");
-assert(/양자간 실제 무역 흐름망/.test(html) && /SSP별 배출경로 선택 기능이 아닙니다/.test(html), "미래 기후·공급망 모델의 한계 안내가 없습니다.");
+assert(/양자간 실제 무역 흐름망/.test(html) && /SSP별 시나리오를 선택하는 구조가 아닙니다/.test(html), "미래 기후·공급망 모델의 한계 안내가 없습니다.");
 try { new vm.Script(advanced, { filename: "advanced.js" }); } catch (error) { failures.push("확장 모듈 JavaScript 문법 오류: " + error.message); }
 
 assert(/SSP5-8\.5/.test(html) && /SSP3-7\.0/.test(html), "SSP 시나리오 선택 항목이 없습니다.");
