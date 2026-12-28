@@ -26,6 +26,16 @@ assert(/temperature_2m_max/.test(systems) && /precipitation_sum/.test(systems), 
 assert(/1991-01-01/.test(systems) && /2020/.test(systems) && /p95/.test(systems), "기후 기준기간 또는 극한 강수 지표가 없습니다.");
 assert(/SP\.POP\.TOTL/.test(systems) && /NY\.GDP\.MKTP\.CD/.test(systems) && /SL\.UEM\.TOTL\.ZS/.test(systems), "World Bank 인구·GDP·실업 지표가 없습니다.");
 assert(/SM\.POP\.NETM/.test(systems) && /sysInternal/.test(systems) && /sysExternal/.test(systems), "국제 순이주 또는 국내·국제 이동 압력 지표가 없습니다.");
+assert(/advanced\\.js/.test(html) && /id="advancedLab"/.test(html), "농업·기업·공급망 확장 실험실이 연결되지 않았습니다.");
+assert(/climate-api\\.open-meteo\\.com/.test(advanced) && /MRI_AGCM3_2_S/.test(advanced), "CMIP6 미래 기후 API 연결이 없습니다.");
+assert(/period\(1995,2014\)/.test(advanced) && /period\(2031,2050\)/.test(advanced), "기후 기준·전망 기간 비교가 없습니다.");
+assert(/AG\\.YLD\\.CREL\\.KG/.test(advanced) && /AG\\.PRD\\.FOOD\\.XD/.test(advanced), "농업·식량 통계 지표가 없습니다.");
+assert(/companyRevenue/.test(advanced) && /companyProfit/.test(advanced), "기업 경영 시뮬레이션이 없습니다.");
+assert(/supplierConcentration/.test(advanced) && /supplyRisk/.test(advanced), "국제 공급망 위험 시뮬레이션이 없습니다.");
+assert(/carbonTax/.test(advanced) && /farmSupport/.test(advanced) && /reliefSupport/.test(advanced), "정책 조절 변수가 없습니다.");
+assert(/양자간 실제 무역 흐름망/.test(html) && /SSP별 배출경로 선택 기능이 아닙니다/.test(html), "미래 기후·공급망 모델의 한계 안내가 없습니다.");
+try { new vm.Script(advanced, { filename: "advanced.js" }); } catch (error) { failures.push("확장 모듈 JavaScript 문법 오류: " + error.message); }
+
 assert(/SSP5-8\.5/.test(html) && /SSP3-7\.0/.test(html), "SSP 시나리오 선택 항목이 없습니다.");
 assert(/outHazard/.test(html) && /outMigration/.test(html) && /outGdp/.test(html), "기후위험·이주·경제 결과 지표가 없습니다.");
 assert(/outMargin/.test(html) && /outSupply/.test(html) && /outAdapt/.test(html), "기업·공급망·적응정책 결과 지표가 없습니다.");
