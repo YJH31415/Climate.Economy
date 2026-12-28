@@ -11,6 +11,11 @@ assert(/archive-api\.open-meteo\.com/.test(html), "ERA5 데이터 API 주소가 
 assert(/temperature_2m_mean/.test(html), "일평균 기온 변수가 없습니다.");
 assert(/1991-01-01/.test(html) && /2020-12-31/.test(html), "기준 평년기간 설정이 없습니다.");
 assert(/step="1"/.test(html), "시간 슬라이더가 월 단위로 설정되지 않았습니다.");
+assert(/migration-corridors/.test(html), "국제 이주 경로 GeoJSON 소스가 없습니다.");
+assert(/migration-corridor-lines/.test(html) && /migration-corridor-arrows/.test(html), "이주 화살표 선 또는 방향 심볼 레이어가 없습니다.");
+assert(/origin:'멕시코',destination:'미국'/.test(html), "UN DESA 2024 국제이주 경로 데이터가 없습니다.");
+assert(/migrationToggle/.test(html) && /setLayoutProperty/.test(html), "이주 화살표 표시 전환 기능이 없습니다.");
+assert(/누적 거주 인구/.test(html) && /월별 신규 이동량이 아닌/.test(html), "이주 재고와 기간별 이동량의 구분 안내가 없습니다.");
 assert(!/개략 지도|기후 요인 기여분 예시|<svg viewBox/.test(html), "이전 데모 지도 또는 예시 수치가 남아 있습니다.");
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
